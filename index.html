@@ -1,10 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>jitesh-portfolio</title>
+    <title>Jitesh Borse — Full-Stack & GenAI Engineer · Trader</title>
+    <meta
+      name="description"
+      content="Portfolio of Jitesh Borse — Full-Stack & GenAI Software Developer (MCA @ MIT-WPU, Ex-Ethara AI) and Discretionary Forex & Gold (XAUUSD) Prop-Firm Trader."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Handjet:wght@700;800&family=Host+Grotesk:wght@400;500;600;700&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('jb-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
