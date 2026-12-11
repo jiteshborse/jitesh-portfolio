@@ -1,5 +1,5 @@
-import { Award, GraduationCap } from 'lucide-react';
-import { EDUCATION, EXPERIENCES, type ExperienceContainer } from '../data/portfolio';
+import { ArrowDown, ArrowUpRight, Award, GraduationCap } from 'lucide-react';
+import { EDUCATION, EXPERIENCES, RESUMES, type ExperienceContainer } from '../data/portfolio';
 import { BoltedFrame, SectionHeader } from './ui/BoltedFrame';
 
 const ACCENT_BG: Record<ExperienceContainer['accent'], string> = {
@@ -209,10 +209,25 @@ export function Deployments() {
                   </h4>
                   <p className="text-sm text-ink-2 mt-1 leading-relaxed">
                     Led Team TECH-MITians to <strong>3rd Place</strong> &amp;{' '}
-                    <strong>1st Appreciation Prize</strong> out of 90 competing teams.
+                    <strong>1st Appreciation Prize</strong> out of 90+ teams for{' '}
+                    <strong>&ldquo;Suraksha-Path&rdquo;</strong>, an AI/IoT concept for automated ambulance green corridors.
                   </p>
-                  <div className="mt-3 font-mono text-[11px] text-ink-3">
-                    Team Lead · System Architecture &amp; Pitch
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <a
+                      href={RESUMES[0].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 border-[1.5px] border-ink bg-ink text-paper px-2.5 py-1 font-mono text-[11px] font-semibold hover:bg-signal hover:border-signal hover:text-white transition-colors"
+                    >
+                      Developer Resume <ArrowUpRight size={12} />
+                    </a>
+                    <a
+                      href={RESUMES[0].url}
+                      download={RESUMES[0].fileName}
+                      className="inline-flex items-center gap-1 border-[1.5px] border-ink bg-paper text-ink px-2.5 py-1 font-mono text-[11px] font-semibold hover:bg-hazard hover:text-on-swatch transition-colors"
+                    >
+                      <ArrowDown size={12} /> PDF
+                    </a>
                   </div>
                 </div>
               </div>

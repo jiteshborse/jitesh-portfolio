@@ -101,13 +101,46 @@ export const NAV_SECTIONS: NavSection[] = [
   { id: 'contact', label: 'CONTACT', shortLabel: 'MAIL' },
 ];
 
+export interface ResumeDoc {
+  id: 'developer' | 'trader';
+  label: string;
+  shortLabel: string;
+  roleTag: string;
+  fileName: string;
+  url: string;
+  sizeLabel: string;
+  highlights: string;
+}
+
+export const RESUMES: ResumeDoc[] = [
+  {
+    id: 'developer',
+    label: 'Developer Resume',
+    shortLabel: 'DEV CV',
+    roleTag: 'TECHNICAL / SWE',
+    fileName: 'Jitesh_Borse_Developer_Resume.pdf',
+    url: '/resumes/Jitesh_Borse_Developer_Resume.pdf',
+    sizeLabel: '94 KB · PDF',
+    highlights: 'MERN, Next.js, FastAPI, LangChain/RAG, RLHF & SFT @ Ethara AI, HashedBit',
+  },
+  {
+    id: 'trader',
+    label: 'Trader Resume',
+    shortLabel: 'TRADER CV',
+    roleTag: 'FOREX / XAUUSD',
+    fileName: 'Jitesh_Borse_Trader_Resume.pdf',
+    url: '/resumes/Jitesh_Borse_Trader_Resume.pdf',
+    sizeLabel: '70 KB · PDF',
+    highlights: 'Forex & Gold (XAUUSD), M1–M15 SMC/FVG, MT5, Prop-Firm & Futures',
+  },
+];
+
 export const PROFILE = {
   brandShort: 'JITESH',
   brandTag: 'DEV·TRADER',
   fullName: 'Jitesh Borse',
   location: 'Pune, India',
   email: 'jitesh.borse007@gmail.com',
-  resumeUrl: 'https://pdflink.to/653a8366/',
   domain: 'https://www.jiteshborse.me/',
   photoUrl:
     'https://image2url.com/r2/default/images/1769503442599-fa607461-3407-4adb-b139-9262c38e313e.jpeg',
@@ -174,14 +207,14 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: 'candidate-eval',
     title: 'AI-Based Candidate Evaluation',
-    badge: 'GENAI · SCREENING ENGINE',
-    hook: 'Structured resume parsing & automated rubric scoring for hiring pipelines.',
-    desc: 'Designed an AI evaluation workflow that extracts candidate competencies, scores technical fit against role criteria, and generates structured interview-ready assessments.',
-    tech: ['JavaScript', 'Node.js', 'LLM Evals', 'Prompt Pipelines'],
+    badge: 'GENAI · ATS ENGINE',
+    hook: 'AI-powered ATS using NLP for resume parsing, skill extraction & candidate ranking.',
+    desc: 'Built a full-stack recruitment and evaluation platform featuring NLP-based resume parsing, automated skill extraction, AI job matching, analytics dashboards, and PDF report generation.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'FastAPI', 'REST APIs'],
     languages: [
-      { name: 'JavaScript', pct: 76.5, color: '#f1e05a' },
-      { name: 'HTML', pct: 14.0, color: '#e34c26' },
-      { name: 'CSS', pct: 9.5, color: '#563d7c' },
+      { name: 'JavaScript', pct: 68.5, color: '#f1e05a' },
+      { name: 'Python', pct: 22.0, color: '#3572A5' },
+      { name: 'CSS/HTML', pct: 9.5, color: '#563d7c' },
     ],
     repoUrl: 'https://github.com/jiteshborse/ai-based-candidate-evaluation-system',
     visualType: 'evaluation',
@@ -191,9 +224,9 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     id: 'smart-inventory',
     title: 'Smart Inventory System',
     badge: 'FULL STACK · PREDICTIVE',
-    hook: 'Real-time stock control with RBAC, threshold alerts & Python demand forecasting.',
-    desc: 'Engineered an inventory management platform combining a PHP/MySQL transactional backend with role-based access control, automated low-stock alerts, and Python-based predictive analytics.',
-    tech: ['PHP', 'MySQL', 'Python', 'Bootstrap'],
+    hook: 'Role-based Admin, Manager & Employee portals with sales forecasting analytics.',
+    desc: 'Engineered a role-based inventory, supplier, and sales management system combining a PHP/MySQL backend with dedicated Admin, Manager, and Employee portals plus Python-powered sales forecasting and business insights.',
+    tech: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'Python'],
     languages: [
       { name: 'PHP', pct: 48.2, color: '#4F5D95' },
       { name: 'Python', pct: 26.8, color: '#3572A5' },
@@ -268,8 +301,8 @@ export const ALSO_BUILT: LedgerItem[] = [
   },
   {
     name: "HackMIT'25 IDEATHON",
-    desc: 'Led Team TECH-MITians to 3rd Place (Top 3% of 90 teams) + 1st Appreciation Prize at MIT-WPU.',
-    tag: '3RD / 90 TEAMS',
+    desc: 'Led Team TECH-MITians to 3rd Place (Top 3% of 90+ teams) + 1st Appreciation Prize for "Suraksha-Path" (AI/IoT automated ambulance green corridors).',
+    tag: '3RD / 90+ TEAMS',
   },
 ];
 
@@ -280,7 +313,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'Ethara AI',
     role: 'LLM Post Training Intern',
     period: 'FEB 2026 — MAY 2026',
-    location: 'Gurugram, Haryana, India',
+    location: 'Gurugram, India · Remote',
     statusLabel: 'POST-TRAINING & EVALS',
     isCurrent: false,
     takeaway: 'Good model behavior is earned in evals and clean preference data, not prompts alone.',
@@ -468,14 +501,15 @@ export const TOOLKIT_COLUMNS: ToolkitColumn[] = [
       { name: 'Fastify', context: 'AI Job Tracker' },
       { name: 'Python', context: 'Smart Inventory, AI Pipelines' },
       { name: 'LLMs · RAG · LangChain', context: 'GenAI & Meeting Apps' },
+      { name: 'Prompt Eng · Claude & GPT', context: 'LLM Workflows' },
       { name: 'RLHF · SFT · Evals', context: 'Ethara AI Internship' },
-      { name: 'MongoDB & Supabase', context: 'Converso, Loopr, Blogging' },
+      { name: 'MongoDB & Supabase', context: 'Converso, Loopr, ATS' },
       { name: 'MySQL & PHP', context: 'Smart Inventory System' },
     ],
   },
   {
     title: 'TRADING, OPS & CORE',
-    subtitle: 'markets, risk & systems',
+    subtitle: 'markets, risk & tools',
     swatch: 'steel',
     items: [
       { name: 'MetaTrader 5 (MT5)', context: 'M1–M15 Execution' },
@@ -484,7 +518,7 @@ export const TOOLKIT_COLUMNS: ToolkitColumn[] = [
       { name: 'Crypto / Web3 Ops', context: '1.5+ yrs Community & Support' },
       { name: 'Java & C++', context: 'DSA & OOP Foundations' },
       { name: 'Git · GitHub · Postman', context: 'CI & API Testing' },
-      { name: 'Jira & Agile', context: 'HashedBit Sprints' },
+      { name: 'Jira · Antigravity · n8n', context: 'Sprints & Automation' },
     ],
   },
 ];

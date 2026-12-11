@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Copy, Download, Moon, Sun, Terminal } from 'lucide-react';
-import { PROFILE, SOCIALS } from '../data/portfolio';
+import { PROFILE, RESUMES, SOCIALS } from '../data/portfolio';
 
 interface CommandItem {
   id: string;
@@ -58,16 +58,16 @@ export function CommandPalette({
           onClose();
         },
       },
-      {
-        id: 'act-resume',
-        group: 'ACTION',
-        label: 'Download résumé (PDF)',
-        hint: 'external',
+      ...RESUMES.map((doc) => ({
+        id: `act-resume-${doc.id}`,
+        group: 'ACTION' as const,
+        label: `Open ${doc.label} (${doc.roleTag} PDF)`,
+        hint: 'pdf',
         run: () => {
-          window.open(PROFILE.resumeUrl, '_blank', 'noopener,noreferrer');
+          window.open(doc.url, '_blank', 'noopener,noreferrer');
           onClose();
         },
-      },
+      })),
       {
         id: 'act-theme',
         group: 'ACTION',
@@ -227,9 +227,9 @@ export function CommandPalette({
                       >
                         <span className="flex items-center gap-2">
                           {item.id === 'act-copy' && <Copy size={12} />}
-                          {item.id === 'act-resume' && <Download size={12} />}
+                          {item.id.startsWith('act-resume-') && <Download size={12} />}
                           {item.id === 'act-theme' && (theme === 'dark' ? <Sun size={12} /> : <Moon size={12} />)}
-                          {item.id.startsWith('act-') && !['act-copy', 'act-resume', 'act-theme'].includes(item.id) && (
+                          {item.id.startsWith('act-') && !item.id.startsWith('act-resume-') && !['act-copy', 'act-theme'].includes(item.id) && (
                             <ArrowUpRight size={12} />
                           )}
                           {item.label}

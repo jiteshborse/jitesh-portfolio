@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import {
   AlertCircle,
+  ArrowDown,
   ArrowUpRight,
   Check,
   CheckCircle2,
@@ -8,7 +9,7 @@ import {
   Loader2,
   Send,
 } from 'lucide-react';
-import { PROFILE, SOCIALS } from '../data/portfolio';
+import { PROFILE, RESUMES, SOCIALS } from '../data/portfolio';
 import { SectionHeader } from './ui/BoltedFrame';
 
 interface ContactWorkbenchProps {
@@ -322,16 +323,36 @@ export function ContactWorkbench({ onCopyEmail }: ContactWorkbenchProps) {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-rule">
-                <a
-                  href={PROFILE.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-between border-[1.5px] border-ink bg-ink text-paper px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider hover:bg-signal hover:border-signal hover:text-white transition-colors"
-                >
-                  <span>GET ↓ Résumé</span>
-                  <span>PDF</span>
-                </a>
+              <div className="pt-4 border-t border-rule space-y-2.5">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink-3">
+                  RESUMES (PDF)
+                </div>
+                {RESUMES.map((doc) => (
+                  <div key={doc.id} className="flex items-stretch gap-1.5">
+                    <a
+                      href={doc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex-1 inline-flex items-center justify-between border-[1.5px] border-ink px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+                        doc.id === 'developer'
+                          ? 'bg-ink text-paper hover:bg-signal hover:border-signal hover:text-white'
+                          : 'bg-hazard text-on-swatch hover:bg-signal hover:border-signal hover:text-white'
+                      }`}
+                    >
+                      <span>{doc.label}</span>
+                      <span className="text-[10px] opacity-80">{doc.roleTag}</span>
+                    </a>
+                    <a
+                      href={doc.url}
+                      download={doc.fileName}
+                      title={`Download ${doc.label}`}
+                      aria-label={`Download ${doc.label}`}
+                      className="inline-flex items-center justify-center border-[1.5px] border-ink bg-paper text-ink px-2.5 hover:bg-ink hover:text-paper transition-colors"
+                    >
+                      <ArrowDown size={13} />
+                    </a>
+                  </div>
+                ))}
               </div>
             </aside>
           </div>

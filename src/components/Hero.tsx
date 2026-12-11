@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { ArrowUpRight, FileText, Mail } from 'lucide-react';
+import { PROFILE, RESUMES } from '../data/portfolio';
 import { BoltedFrame } from './ui/BoltedFrame';
 
 const SPINNER_FRAMES = ['·', '✢', '✳', '✶', '✻', '✽', '✻', '✶', '✳', '✢'];
@@ -127,15 +127,26 @@ export function Hero() {
               className="settle flex flex-wrap items-center gap-3 pt-1"
               style={{ '--i': 4 } as CSSProperties}
             >
-              <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-12 px-5 border-[1.5px] border-ink bg-ink text-paper font-mono text-xs font-semibold uppercase tracking-wider hover:bg-signal hover:border-signal hover:text-white transition-colors"
-              >
-                <ArrowDown size={14} />
-                Download résumé
-              </a>
+              {RESUMES.map((doc) => (
+                <a
+                  key={doc.id}
+                  href={doc.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 min-h-12 px-4 border-[1.5px] border-ink font-mono text-xs font-semibold uppercase tracking-wider transition-colors ${
+                    doc.id === 'developer'
+                      ? 'bg-ink text-paper hover:bg-signal hover:border-signal hover:text-white'
+                      : 'bg-hazard text-on-swatch hover:bg-signal hover:border-signal hover:text-white'
+                  }`}
+                >
+                  <FileText size={14} />
+                  <span>{doc.label}</span>
+                  <span className="text-[10px] opacity-75 hidden sm:inline">
+                    ({doc.id === 'developer' ? 'Tech' : 'Trading'})
+                  </span>
+                  <ArrowUpRight size={13} />
+                </a>
+              ))}
 
               <a
                 href="#contact"

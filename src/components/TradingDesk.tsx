@@ -1,5 +1,5 @@
-import { ShieldCheck, TrendingUp } from 'lucide-react';
-import { TRADING_PROFILE } from '../data/portfolio';
+import { ArrowDown, ArrowUpRight, ShieldCheck, TrendingUp } from 'lucide-react';
+import { RESUMES, TRADING_PROFILE } from '../data/portfolio';
 import { BoltedFrame, SectionHeader } from './ui/BoltedFrame';
 
 const ACCENT_MAP = {
@@ -132,6 +132,35 @@ export function TradingDesk() {
                       ✓ {rule}
                     </span>
                   ))}
+                </div>
+              </div>
+
+              {/* Trader Resume Action Bar */}
+              <div className="pt-4 border-t border-rule flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-mono text-xs font-bold text-ink">
+                    {RESUMES[1].label} ({RESUMES[1].roleTag})
+                  </div>
+                  <div className="font-mono text-[11px] text-ink-3">
+                    {RESUMES[1].fileName} · {RESUMES[1].sizeLabel}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={RESUMES[1].url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 border-[1.5px] border-ink bg-hazard text-on-swatch px-3 py-1.5 font-mono text-xs font-semibold hover:bg-signal hover:border-signal hover:text-white transition-colors"
+                  >
+                    View Trader PDF <ArrowUpRight size={13} />
+                  </a>
+                  <a
+                    href={RESUMES[1].url}
+                    download={RESUMES[1].fileName}
+                    className="inline-flex items-center gap-1 border-[1.5px] border-ink bg-paper text-ink px-3 py-1.5 font-mono text-xs font-semibold hover:bg-ink hover:text-paper transition-colors"
+                  >
+                    <ArrowDown size={13} /> Save
+                  </a>
                 </div>
               </div>
             </div>

@@ -1,5 +1,6 @@
-import { Moon, Search, Sun, ArrowDown } from 'lucide-react';
-import { NAV_SECTIONS, PROFILE } from '../data/portfolio';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, ChevronDown, Moon, Search, Sun } from 'lucide-react';
+import { NAV_SECTIONS, PROFILE, RESUMES } from '../data/portfolio';
 
 interface NavbarProps {
   activeSection: string;
@@ -14,6 +15,27 @@ export function Navbar({
   onToggleTheme,
   onOpenCommand,
 }: NavbarProps) {
+  const [resumeMenuOpen, setResumeMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!resumeMenuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setResumeMenuOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setResumeMenuOpen(false);
+    };
+    window.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      window.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [resumeMenuOpen]);
+
   return (
     <header className="sticky top-0 z-50 h-14 border-b-[1.5px] border-ink bg-paper/95 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
@@ -100,16 +122,78 @@ export function Navbar({
             {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
           </button>
 
-          <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 h-8 px-2.5 sm:px-3 border-[1.5px] border-ink bg-ink text-paper font-mono text-[11px] font-semibold uppercase tracking-wider hover:bg-signal hover:border-signal hover:text-white transition-colors"
-          >
-            <ArrowDown size={12} />
-            <span className="hidden sm:inline">RÉSUMÉ</span>
-            <span className="sm:hidden">CV</span>
-          </a>
+          {/* Dual-Resume Dropdown */}
+          <div className="relative" ref={menuRef}>
+            <button
+              type="button"
+              onClick={() => setResumeMenuOpen((o) => !o)}
+              aria-expanded={resumeMenuOpen}
+              aria-haspopup="menu"
+              className="inline-flex items-center gap-1 h-8 px-2.5 sm:px-3 border-[1.5px] border-ink bg-ink text-paper font-mono text-[11px] font-semibold uppercase tracking-wider hover:bg-signal hover:border-signal hover:text-white transition-colors"
+            >
+              <ArrowDown size={12} />
+              <span className="hidden sm:inline">RÉSUMÉS</span>
+              <span className="sm:hidden">CVs</span>
+              <ChevronDown
+                size={12}
+                className={`transition-transform ${resumeMenuOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {resumeMenuOpen && (
+              <div
+                role="menu"
+                aria-label="Select resume profile"
+                className="absolute right-0 mt-2 w-72 border-[1.5px] border-ink bg-card shadow-lift z-50 divide-y divide-rule"
+              >
+                <div className="px-3 py-2 bg-paper font-mono text-[10px] uppercase tracking-widest text-ink-3">
+                  SELECT PROFILE RESUME (PDF)
+                </div>
+                {RESUMES.map((doc) => (
+                  <div key={doc.id} className="p-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold text-ink">
+                        {doc.label}
+                      </span>
+                      <span
+                        className={`font-mono text-[10px] font-semibold px-1.5 py-0.5 border border-ink ${
+                          doc.id === 'developer'
+                            ? 'bg-steel text-on-swatch'
+                            : 'bg-hazard text-on-swatch'
+                        }`}
+                      >
+                        {doc.roleTag}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-ink-2 leading-snug">
+                      {doc.highlights}
+                    </p>
+                    <div className="flex items-center gap-2 pt-0.5">
+                      <a
+                        href={doc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setResumeMenuOpen(false)}
+                        className="flex-1 inline-flex items-center justify-center gap-1 border-[1.5px] border-ink bg-ink text-paper px-2.5 py-1.5 font-mono text-[11px] font-semibold hover:bg-signal hover:border-signal hover:text-white transition-colors"
+                      >
+                        View PDF <ArrowUpRight size={12} />
+                      </a>
+                      <a
+                        href={doc.url}
+                        download={doc.fileName}
+                        onClick={() => setResumeMenuOpen(false)}
+                        className="inline-flex items-center justify-center gap-1 border-[1.5px] border-ink bg-paper text-ink px-2.5 py-1.5 font-mono text-[11px] font-semibold hover:bg-hazard hover:text-on-swatch transition-colors"
+                        title={`Download ${doc.label}`}
+                      >
+                        <ArrowDown size={12} />
+                        Save
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </header>
